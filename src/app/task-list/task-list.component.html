@@ -1,0 +1,62 @@
+<h2>Tasks: {{ taskCount }}</h2>
+<p>Tasks in progress: {{ inProgressCount }}</p>
+<p>Tasks completed: {{ completedCount }}</p>
+
+<app-task-filter (filterChanged)="onFilterChanged($event)"></app-task-filter>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Task ID</th>
+      <th>Created At</th>
+      <th>Status</th>
+      <th>Completed</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let task of filteredTasks; let i = index">
+      <td>
+        
+          <span *ngIf="editingTaskId !== task.id">{{ task.name }}</span>
+          <input *ngIf="editingTaskId === task.id" [(ngModel)]="editName" />
+        
+      </td>
+      <td>{{ task.id }}</td>
+      <td>{{ task.createdAt }}</td>
+      <td>
+        <span *ngIf="task.status === 'completed'" class="badge bg-success">Completed</span>
+        <span *ngIf="task.status === 'in progress'" class="badge bg-warning text-dark">In Progress</span>
+        <span *ngIf="task.status === 'todo'" class="badge bg-secondary text-dark">To Do</span>
+      </td>
+      <td>
+        <input type="checkbox" class="form-check-input" [checked]="task.status === 'completed'" (change)="toggleTaskStatus(i, $event)" />
+      </td>
+      <td>
+        <button class="btn btn-danger btn-sm ms-2" (click)="removeTask(i)">Remove</button>
+      </td>
+      <td>
+        <button *ngIf="editingTaskId !== task.id" (click)="startEdit(task)">Edit</button>
+        <button *ngIf="editingTaskId === task.id" (click)="saveEdit(task)">Save</button>
+        <button *ngIf="editingTaskId === task.id" (click)="cancelEdit()">Cancel</button>
+    </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<!--
+Version 1:
+<ul class="list-group">
+	<li *ngFor="let task of tasks; let i = index" class="list-group-item d-flex justify-content-between align-items-center">
+    <span>
+      <span [ngClass]="{'text-decoration-line-through': task.status === 'completed'}">{{ task.name }} == task ID: {{ task.id }}</span>
+      <span *ngIf="task.status === 'completed'" class="badge bg-success ms-2">Completed</span>
+      <span *ngIf="task.status === 'in progress'" class="badge bg-warning text-dark ms-2">In Progress</span>
+      <input type="checkbox" class="form-check-input ms-3" [checked]="task.status === 'completed'" (change)="checkTask(i)" />
+    </span>
+  <button class="btn btn-danger btn-sm" (click)="removeTask(i)">Remove</button>
+  </li>
+</ul>-->

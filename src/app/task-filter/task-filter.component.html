@@ -1,0 +1,22 @@
+<div class="mb-3">
+  <button 
+    class="btn"
+    [ngClass]="{'btn-success': filterMode === 'all', 'btn-outline-primary': filterMode !== 'all'}"
+    (click)="setFilter('all')">
+    All Tasks
+  </button>
+
+  <button 
+    class="btn ms-2"
+    [ngClass]="{'btn-success': filterMode === 'completed', 'btn-outline-primary': filterMode !== 'completed'}"
+    (click)="setFilter('completed')">
+    Completed Tasks
+  </button>
+
+  <button 
+    class="btn ms-2"
+    [ngClass]="{'btn-warning': filterMode === 'inProgress', 'btn-outline-warning': filterMode !== 'inProgress'}"
+    (click)="setFilter('inProgress')">
+    Active Tasks
+  </button>
+</div>
